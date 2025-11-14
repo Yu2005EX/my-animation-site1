@@ -1,0 +1,241 @@
+bbody {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at center, #1a1a1a 40%, #000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.warmth {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,165,0,0.5), rgba(255,69,0,0));
+  border-radius: 50%;
+  filter: blur(80px);
+  transform: translate(-50%, -50%);
+  animation: pulse 6s ease-in-out infinite;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffb347, #ff7e00);
+  opacity: 0.8;
+  mix-blend-mode: screen;
+  filter: blur(15px);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 1;
+  }
+}
+
+/* 光の粒を15個設定、広範囲をゆっくり動く */
+.orb1 { width: 80px; height: 80px; animation: float1 10s ease-in-out infinite; top:60%; left:45%; }
+.orb2 { width: 60px; height: 60px; animation: float2 12s ease-in-out infinite; top:40%; left:55%; }
+.orb3 { width: 100px; height: 100px; animation: float3 14s ease-in-out infinite; top:50%; left:50%; }
+.orb4 { width: 40px; height: 40px; animation: float4 9s ease-in-out infinite; top:70%; left:60%; }
+.orb5 { width: 120px; height: 120px; animation: float5 15s ease-in-out infinite; top:30%; left:40%; }
+.orb6 { width: 50px; height: 50px; animation: float6 11s ease-in-out infinite; top:20%; left:60%; }
+.orb7 { width: 70px; height: 70px; animation: float7 13s ease-in-out infinite; top:80%; left:45%; }
+.orb8 { width: 90px; height: 90px; animation: float8 14s ease-in-out infinite; top:65%; left:35%; }
+.orb9 { width: 110px; height: 110px; animation: float9 12s ease-in-out infinite; top:55%; left:70%; }
+.orb10 { width: 60px; height: 60px; animation: float10 10s ease-in-out infinite; top:35%; left:30%; }
+.orb11 { width: 80px; height: 80px; animation: float11 16s ease-in-out infinite; top:25%; left:50%; }
+.orb12 { width: 50px; height: 50px; animation: float12 11s ease-in-out infinite; top:75%; left:55%; }
+.orb13 { width: 100px; height: 100px; animation: float13 17s ease-in-out infinite; top:45%; left:25%; }
+.orb14 { width: 40px; height: 40px; animation: float14 9s ease-in-out infinite; top:60%; left:65%; }
+.orb15 { width: 130px; height: 130px; animation: float15 18s ease-in-out infinite; top:50%; left:55%; }
+
+/* ゆるやかに広範囲を漂う動き */
+@keyframes float1 { 0%,100%{transform:translate(0,0);}50%{transform:translate(150px,-100px);} }
+@keyframes float2 { 0%,100%{transform:translate(0,0);}50%{transform:translate(-120px,80px);} }
+@keyframes float3 { 0%,100%{transform:translate(0,0);}50%{transform:translate(100px,100px);} }
+@keyframes float4 { 0%,100%{transform:translate(0,0);}50%{transform:translate(-80px,-60px);} }
+@keyframes float5 { 0%,100%{transform:translate(0,0);}50%{transform:translate(180px,60px);} }
+@keyframes float6 { 0%,100%{transform:translate(0,0);}50%{transform:translate(-100px,90px);} }
+@keyframes float7 { 0%,100%{transform:translate(0,0);}50%{transform:translate(130px,-90px);} }
+@keyframes float8 { 0%,100%{transform:translate(0,0);}50%{transform:translate(-150px,70px);} }
+@keyframes float9 { 0%,100%{transform:translate(0,0);}50%{transform:translate(160px,-120px);} }
+@keyframes float10 { 0%,100%{transform:translate(0,0);}50%{transform:translate(-100px,-80px);} }
+@keyframes float11 { 0%,100%{transform:translate(0,0);}50%{transform:translate(200px,100px);} }
+@keyframes float12 { 0%,100%{transform:translate(0,0);}50%{transform:translate(-140px,90px);} }
+@keyframes float13 { 0%,100%{transform:translate(0,0);}50%{transform:translate(170px,-60px);} }
+@keyframes float14 { 0%,100%{transform:translate(0,0);}50%{transform:translate(-130px,80px);} }
+@keyframes float15 { 0%,100%{transform:translate(0,0);}50%{transform:translate(150px,-100px);} }
+
+/* 矢印ナビ */
+.nav-arrows {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.nav-arrows a {
+  pointer-events: auto;
+  font-size: 2.2em;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  padding: 0.25em 0.45em;
+  margin: 0 0.5em;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.nav-arrows a:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* スマホ対応 */
+@media (max-width: 480px) {
+  .nav-arrows {
+    top: 50%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    justify-content: space-between;
+    transform: translateY(-50%);
+  }
+
+  .nav-arrows a {
+    font-size: 1.8em;
+    padding: 0.25em 0.4em;
+    margin: 0 8px;
+  }
+}
+
+
+
+/* インフォメーションボタン */
+.info-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.8em;
+  z-index: 3;
+}
+.info-button a {
+  color: rgb(0, 0, 0);
+}
+
+/* モーダル（CSSのみ） */
+.info-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.info-modal:target {
+  display: flex;
+}
+
+.info-content {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  padding: 2em;
+  border-radius: 1em;
+  max-width: 400px;
+  color: white;
+  text-align: left;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5em;
+  color: white;
+  text-decoration: none;
+}
+
+.top-link {
+  display: inline-block;
+  margin-top: 1em;
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .color-page {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 4em;
+  }
+  .nav-arrows {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+}
+
+/*フェードインアニメーション */
+body.fade-in {
+  opacity: 1;
+}
+body {
+  opacity: 0;
+  animation: fadeIn 1.5s forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+h1 {
+  font-size: 3em;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  margin-bottom: 2em;
+  opacity: 0.8;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8em;
+  flex-wrap: wrap; /* スマホで折り返し */
+  margin-top: 1em;
+}

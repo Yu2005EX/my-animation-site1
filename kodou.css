@@ -1,0 +1,288 @@
+:root {
+  --bars: 21;
+  --bar-width: 5px;
+  --red: #ff1a1a;
+  --glow: rgba(255, 50, 50, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at center, #150000 0%, #000 80%);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.soundwave {
+  width: 90%;
+  max-width: 900px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* グローエフェクト（背景の赤い光） */
+.soundwave::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--red),
+    transparent
+  );
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 25px var(--glow), 0 0 60px rgba(255, 30, 30, 0.3);
+  opacity: 0.4;
+}
+
+.bars {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  margin: 0 2px;
+  background: linear-gradient(
+    to top,
+    rgba(255, 40, 40, 0.1) 0%,
+    var(--red) 40%,
+    rgba(255, 100, 100, 0.2) 100%
+  );
+  border-radius: 3px;
+  height: 40%;
+  transform-origin: bottom;
+  animation: pulse 1.2s infinite ease-in-out;
+  box-shadow: 0 0 15px rgba(255, 40, 40, 0.5);
+}
+
+/* 波の遅延で動きをずらす */
+.bar {
+  --mid: calc((var(--bars) - 1) / 2);
+  --dist: calc(abs(var(--i) - var(--mid)));
+  animation-delay: calc(var(--dist) * -0.06s);
+}
+
+/* アニメーション */
+@keyframes pulse {
+  0%, 100% {
+    transform: scaleY(0.3);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scaleY(1.2);
+    opacity: 1;
+  }
+  40% {
+    transform: scaleY(0.6);
+  }
+  60% {
+    transform: scaleY(0.9);
+  }
+  80% {
+    transform: scaleY(0.5);
+  }
+}
+
+/* スタイリッシュな左右への光の流れ */
+.soundwave::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 80, 80, 0.3),
+    transparent
+  );
+  animation: moveLight 2.5s infinite linear;
+}
+
+@keyframes moveLight {
+  0% { left: -50%; }
+  100% { left: 100%; }
+}
+
+/* レスポンシブ */
+@media (max-width: 700px) {
+  .soundwave { height: 120px; }
+  .bar { margin: 0 1px; }
+}
+
+/* 矢印ナビ */
+.nav-arrows {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.nav-arrows a {
+  pointer-events: auto;
+  font-size: 2.2em;
+  color: white;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  padding: 0.25em 0.45em;
+  margin: 0 0.5em;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.nav-arrows a:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* スマホ対応 */
+@media (max-width: 480px) {
+  .nav-arrows {
+    top: 50%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    justify-content: space-between;
+    transform: translateY(-50%);
+  }
+
+  .nav-arrows a {
+    font-size: 1.8em;
+    padding: 0.25em 0.4em;
+    margin: 0 8px;
+  }
+}
+
+
+
+/* インフォメーションボタン */
+.info-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.8em;
+  z-index: 3;
+}
+.info-button a {
+  color: white;
+}
+
+/* モーダル（CSSのみ） */
+.info-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.info-modal:target {
+  display: flex;
+}
+
+.info-content {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  padding: 2em;
+  border-radius: 1em;
+  max-width: 400px;
+  color: white;
+  text-align: left;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5em;
+  color: white;
+  text-decoration: none;
+}
+
+.top-link {
+  display: inline-block;
+  margin-top: 1em;
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .color-page {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 4em;
+  }
+  .nav-arrows {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+}
+
+/*フェードインアニメーション */
+body.fade-in {
+  opacity: 1;
+}
+body {
+  opacity: 0;
+  animation: fadeIn 1.5s forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+h1 {
+  font-size: 3em;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  margin-bottom: 2em;
+  opacity: 0.8;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8em;
+  flex-wrap: wrap; /* スマホで折り返し */
+  margin-top: 1em;
+}

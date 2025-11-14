@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>思考の波動</title>
+  <link rel="stylesheet" href="tisei.css">
+</head>
+<body>
+  <div class="wave-bg">
+    <canvas id="waveCanvas"></canvas>
+    <div class="core"></div>
+  </div>
+
+  <div class="nav-arrows"><a href="sei.html">◀</a><a href="gen.html">▶</a></div>
+  <div class="info-button"><a href="#info">ⓘ</a></div>
+
+  <script>
+    const canvas = document.getElementById("waveCanvas");
+    const ctx = canvas.getContext("2d");
+    let width, height, time = 0;
+    const waveCount = 6;
+    const particles = Array.from({length: 60}, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 2 + 1,
+      speed: Math.random() * 0.5 + 0.2
+    }));
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      time += 0.015;
+
+      // グラデーション背景
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, "#001a33");
+      gradient.addColorStop(1, "#000814");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+
+      // 波動ライン
+      for (let i = 0; i < waveCount; i++) {
+        ctx.beginPath();
+        const hue = 220 + i * 10;
+        ctx.strokeStyle = `hsla(${hue}, 80%, 60%, ${0.2 + i * 0.1})`;
+        ctx.lineWidth = 2 + i * 0.2;
+
+        for (let x = 0; x < width; x++) {
+          const y = height / 2 + Math.sin(x * 0.01 + time * (0.8 + i * 0.1)) * (25 + i * 10);
+          ctx.lineTo(x, y);
+        }
+
+        ctx.stroke();
+      }
+
+      // 粒子（知の断片）
+      for (let p of particles) {
+        const x = p.x * width;
+        const y = (p.y * height + time * p.speed * 40) % height;
+        ctx.beginPath();
+        ctx.arc(x, y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(120,180,255,0.35)";
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+
+  <div id="info" class="info-modal">
+    <div class="info-content">
+      <a href="#" class="close-btn">×</a>
+      <h3>藍のアニメーションについて</h3>
+      <p>星</p>
+      <p><a href="index.html" class="top-link">トップページへ戻る</a></p>
+    </div>
+  </div>
+</body>
+</html>

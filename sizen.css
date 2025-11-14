@@ -1,0 +1,222 @@
+bbody {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #e8f5e9 0%, #a5d6a7 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* 真ん中の縦エリア */
+.center-area {
+  position: relative;
+  width: 200px; /* 真ん中だけに限定 */
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 葉っぱの基本スタイル */
+.leaf {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 30% 30%, #66bb6a 0%, #2e7d32 100%);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(45deg);
+  opacity: 0.9;
+  animation: fall ease-in infinite;
+}
+
+/* ランダムな動き */
+.leaf:nth-child(1) { animation-duration: 10s; animation-delay: 0s; }
+.leaf:nth-child(2) { animation-duration: 12s; animation-delay: 2s; }
+.leaf:nth-child(3) { animation-duration: 9s; animation-delay: 1s; }
+.leaf:nth-child(4) { animation-duration: 11s; animation-delay: 3s; }
+.leaf:nth-child(5) { animation-duration: 13s; animation-delay: 0.5s; }
+.leaf:nth-child(6) { animation-duration: 10s; animation-delay: 1.5s; }
+.leaf:nth-child(7) { animation-duration: 12s; animation-delay: 2.5s; }
+.leaf:nth-child(8) { animation-duration: 14s; animation-delay: 3.5s; }
+.leaf:nth-child(9) { animation-duration: 11s; animation-delay: 1s; }
+.leaf:nth-child(10){ animation-duration: 13s; animation-delay: 0.8s; }
+
+/* ひらひら動き（左右少しだけ） */
+@keyframes fall {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(-40px) translateY(250px) rotate(60deg) scale(1.05);
+  }
+  50% {
+    transform: translateX(30px) translateY(500px) rotate(120deg) scale(1);
+    opacity: 0.9;
+  }
+  75% {
+    transform: translateX(-20px) translateY(750px) rotate(200deg) scale(1.1);
+  }
+  100% {
+    transform: translateX(20px) translateY(1000px) rotate(300deg) scale(1);
+    opacity: 0;
+  }
+}
+/* 矢印ナビ */
+.nav-arrows {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.nav-arrows a {
+  pointer-events: auto;
+  font-size: 2.2em;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  padding: 0.25em 0.45em;
+  margin: 0 0.5em;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.nav-arrows a:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* スマホ対応 */
+@media (max-width: 480px) {
+  .nav-arrows {
+    top: 50%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    justify-content: space-between;
+    transform: translateY(-50%);
+  }
+
+  .nav-arrows a {
+    font-size: 1.8em;
+    padding: 0.25em 0.4em;
+    margin: 0 8px;
+  }
+}
+
+
+
+/* インフォメーションボタン */
+.info-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.8em;
+  z-index: 3;
+}
+.info-button a {
+  color: rgb(0, 0, 0);
+}
+
+/* モーダル（CSSのみ） */
+.info-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.info-modal:target {
+  display: flex;
+}
+
+.info-content {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  padding: 2em;
+  border-radius: 1em;
+  max-width: 400px;
+  color: white;
+  text-align: left;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5em;
+  color: white;
+  text-decoration: none;
+}
+
+.top-link {
+  display: inline-block;
+  margin-top: 1em;
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .color-page {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 4em;
+  }
+  .nav-arrows {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+}
+
+/*フェードインアニメーション */
+body.fade-in {
+  opacity: 1;
+}
+body {
+  opacity: 0;
+  animation: fadeIn 1.5s forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+h1 {
+  font-size: 3em;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  margin-bottom: 2em;
+  opacity: 0.8;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8em;
+  flex-wrap: wrap; /* スマホで折り返し */
+  margin-top: 1em;
+}

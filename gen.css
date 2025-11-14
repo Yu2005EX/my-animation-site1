@@ -1,0 +1,251 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: #0a0a20;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 星雲 */
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  opacity: 0.6;
+  animation: floatNebula linear infinite;
+}
+
+.nebula1 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at 50% 50%, rgba(138,43,226,0.4), transparent 70%);
+  top: 50px;
+  left: 100px;
+  animation-duration: 20s;
+}
+
+.nebula2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle at 50% 50%, rgba(75,0,130,0.3), transparent 70%);
+  top: 150px;
+  left: 250px;
+  animation-duration: 25s;
+}
+
+.nebula3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle at 50% 50%, rgba(199,21,133,0.3), transparent 70%);
+  top: -50px;
+  left: 400px;
+  animation-duration: 30s;
+}
+
+@keyframes floatNebula {
+  0% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(40px,-30px) scale(1.05); }
+  100% { transform: translate(-40px,20px) scale(0.95); }
+}
+
+/* 光の粒 */
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  animation: twinkle linear infinite;
+}
+
+.spark1 { top: 10%; left: 20%; animation-name: twinkle1; animation-duration: 4s; }
+.spark2 { top: 40%; left: 80%; animation-name: twinkle2; animation-duration: 5s; }
+.spark3 { top: 70%; left: 50%; animation-name: twinkle3; animation-duration: 3.5s; }
+.spark4 { top: 30%; left: 60%; animation-name: twinkle4; animation-duration: 4.5s; }
+.spark5 { top: 80%; left: 30%; animation-name: twinkle5; animation-duration: 6s; }
+.spark6 { top: 20%; left: 70%; animation-name: twinkle6; animation-duration: 4.2s; }
+
+@keyframes twinkle1 { 0% {opacity:0.2; transform:translate(0,0) scale(0.5);} 50%{opacity:1; transform:translate(5px,-5px) scale(1.5);} 100%{opacity:0.2; transform:translate(0,0) scale(0.5);} }
+@keyframes twinkle2 { 0% {opacity:0.3; transform:translate(0,0) scale(0.5);} 50%{opacity:1; transform:translate(-5px,5px) scale(1.2);} 100%{opacity:0.3; transform:translate(0,0) scale(0.5);} }
+@keyframes twinkle3 { 0% {opacity:0.2; transform:translate(0,0) scale(0.6);} 50%{opacity:1; transform:translate(3px,-3px) scale(1.3);} 100%{opacity:0.2; transform:translate(0,0) scale(0.6);} }
+@keyframes twinkle4 { 0% {opacity:0.25; transform:translate(0,0) scale(0.5);} 50%{opacity:1; transform:translate(-4px,4px) scale(1.4);} 100%{opacity:0.25; transform:translate(0,0) scale(0.5);} }
+@keyframes twinkle5 { 0% {opacity:0.2; transform:translate(0,0) scale(0.5);} 50%{opacity:1; transform:translate(5px,3px) scale(1.5);} 100%{opacity:0.2; transform:translate(0,0) scale(0.5);} }
+@keyframes twinkle6 { 0% {opacity:0.3; transform:translate(0,0) scale(0.5);} 50%{opacity:1; transform:translate(-3px,-4px) scale(1.3);} 100%{opacity:0.3; transform:translate(0,0) scale(0.5);} }
+
+/* ぼんやり霧 */
+.fog {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle at 50% 50%, rgba(200,200,255,0.1), transparent 70%);
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: floatFog 40s infinite alternate;
+}
+
+.fog1 { top: 50px; left: 200px; animation-duration: 50s; }
+.fog2 { top: 200px; left: 400px; animation-duration: 60s; }
+
+@keyframes floatFog {
+  0% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(60px,-40px) scale(1.1); }
+  100% { transform: translate(-60px,30px) scale(0.9); }
+}
+
+/* 矢印ナビ */
+.nav-arrows {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.nav-arrows a {
+  pointer-events: auto;
+  font-size: 2.2em;
+  color: white;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  padding: 0.25em 0.45em;
+  margin: 0 0.5em;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.nav-arrows a:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* スマホ対応 */
+@media (max-width: 480px) {
+  .nav-arrows {
+    top: 50%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    justify-content: space-between;
+    transform: translateY(-50%);
+  }
+
+  .nav-arrows a {
+    font-size: 1.8em;
+    padding: 0.25em 0.4em;
+    margin: 0 8px;
+  }
+}
+
+
+
+/* インフォメーションボタン */
+.info-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.8em;
+  z-index: 3;
+}
+.info-button a {
+  color: white;
+}
+
+/* モーダル（CSSのみ） */
+.info-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.info-modal:target {
+  display: flex;
+}
+
+.info-content {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  padding: 2em;
+  border-radius: 1em;
+  max-width: 400px;
+  color: white;
+  text-align: left;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5em;
+  color: white;
+  text-decoration: none;
+}
+
+.top-link {
+  display: inline-block;
+  margin-top: 1em;
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .color-page {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 4em;
+  }
+  .nav-arrows {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+}
+
+/*フェードインアニメーション */
+body.fade-in {
+  opacity: 1;
+}
+body {
+  opacity: 0;
+  animation: fadeIn 1.5s forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+h1 {
+  font-size: 3em;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  margin-bottom: 2em;
+  opacity: 0.8;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8em;
+  flex-wrap: wrap; /* スマホで折り返し */
+  margin-top: 1em;
+}
